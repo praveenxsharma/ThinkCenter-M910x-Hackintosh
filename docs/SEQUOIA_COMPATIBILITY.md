@@ -44,3 +44,6 @@ Searches covered the exact M910x plus i5-6500T, HD530, AC8265 and Sequoia, and c
 ## Decision gate
 
 The Sequoia branch is **not boot-ready**. It intentionally leaves unresolved platform compatibility and HD530 acceleration rather than installing an unverified identity, modifying a device or automatically lowering boot protections. For practical and supported use, select a currently maintained OS on this Lenovo, or Apple-supported hardware for macOS. If assessing further authorized compatibility work, first determine a valid platform-specific route, preserve the user's original copy and account identity, and verify every item in [MAINTENANCE.md](../MAINTENANCE.md). Existing Monterey is the known owner-reported configuration but is no longer a current security baseline.
+
+
+**Follow-up:** [Local-only candidate staging](LOCAL_CANDIDATE.md) implements the documented graphics compatibility selection and an optional verified IOEthernet Intel Wi-Fi path without changing the tracked EFI, per-device identity or security configuration. The initial branch blockers still require actual device validation and a supported platform decision.

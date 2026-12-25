@@ -17,3 +17,7 @@ com.apple.recovery.boot/
 *.log
 *.zip
 *.tmp
+
+# Private locally staged candidates and Python validation caches
+/.sequoia-candidates/
+__pycache__/

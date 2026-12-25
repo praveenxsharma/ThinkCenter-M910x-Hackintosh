@@ -164,12 +164,28 @@ def verify(root):
         require(active(entry, MONTEREY) and not active(entry, TARGET) and
                 entry["MaxKernel"] == "23.99.99", "Older Bluetooth stack active on Sequoia")
     port_count = verify_usb_map(by_path["UTBMap.kext"][1], by_path["USBToolBox.kext"][1]["CFBundleIdentifier"])
-    # This branch deliberately keeps the existing Mac identity and HD530
-    # properties. Explicit blockers rather than a boot-ready claim.
+    # Both the checked-in baseline and its private staged candidate retain
+    # the original identity. Distinguish a staged compatibility selection from
+    # old native properties without claiming physical GPU acceleration.
+    gpu = config["DeviceProperties"]["Add"]["PciRoot(0x0)/Pci(0x2,0x0)"]
+    kbl = (gpu.get("device-id") == bytes.fromhex("12590000") and
+           gpu.get("AAPL,ig-platform-id") == bytes.fromhex("00001259") and
+           set(gpu) == {"AAPL,ig-platform-id", "device-id", "hda-gfx"})
+    if "itlwm.kext" in by_path:
+        itlwm, info = by_path["itlwm.kext"]
+        require((itlwm["MinKernel"], itlwm["MaxKernel"]) == ("24.0.0", "24.99.99") and
+                active(itlwm, TARGET) and not active(itlwm, MONTEREY),
+                "Optional itlwm not isolated to Sequoia")
+        require("WiFiConfig" not in info["IOKitPersonalities"]["itlwm"],
+                "Optional itlwm has unexpected static Wi-Fi networks")
+    # Explicit blockers rather than a boot-ready claim.
     blockers = [
         "Original iMac17,1 platform profile is outside Apple's macOS 15 compatibility list.",
-        "Native Skylake HD530 acceleration support ended after Monterey; graphics migration is unverified.",
-        "Intel AC8265 native-menu Wi-Fi is not verified on Sequoia; Ethernet is the intended fallback.",
+        ("Documented Kaby Lake desktop DP selection is staged; actual HD530 acceleration is unverified."
+         if kbl else "Native Skylake HD530 acceleration support ended after Monterey; graphics migration is unverified."),
+        ("Optional standalone itlwm is staged, not radio-tested; native-menu Wi-Fi is not supported by this path."
+         if "itlwm.kext" in by_path else
+         "Intel AC8265 native-menu Wi-Fi is not verified on Sequoia; Ethernet is the intended fallback."),
         "The old Intel Bluetooth stack predates the upstream Sequoia fix; use wired peripherals.",
         "No real M910x boot, Metal, power, USB, Bluetooth, audio or performance test has been performed.",
         "Lenovo is outside Apple's supported Mac hardware and OCLP's supported model list.",

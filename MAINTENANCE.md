@@ -2,7 +2,7 @@
 
 ## Status and safety
 
-This branch houses compatibility research and concrete static EFI corrections, not a bootable macOS 15 release. Keep the known Monterey configuration on `main` intact. The original user-provided serial, ROM, UUID and board values are deliberately unchanged and are not included in logs, research documents, or copied from community projects. Treat such values as sensitive, even if they already appear in the existing public history. Do not share a personal EFI configuration as a generic download.
+This branch houses compatibility research, concrete static EFI corrections, and an isolated [local candidate generator](docs/LOCAL_CANDIDATE.md), not a bootable macOS 15 release. Keep the known Monterey configuration on `main` intact. The original user-provided serial, ROM, UUID and board values are deliberately unchanged and are not included in logs, research documents, or copied from community projects. Treat such values as sensitive, even if they already appear in the existing public history. Do not share a personal EFI configuration as a generic download.
 
 The source of truth is the checked-in EFI and `docs/efi-assets.json`. The historical Monterey-specific download/build scripts remain on main. The corresponding Sequoia entry points intentionally stop without writing, downloading or generating anything; this branch is preflight-only. The inherited installation guide describes Monterey, not this candidate. No dependency update should silently overwrite the curated map, identity, or security settings.
 
@@ -10,7 +10,7 @@ The source of truth is the checked-in EFI and `docs/efi-assets.json`. The histor
 
 1. Use a clean checkout of the exact candidate. Run all four baseline checks and the new unittest suite listed in [README](README.md).
 2. The upstream OpenCore 1.0.8 release ZIP SHA-256 is recorded in `docs/efi-assets.json`; verify that the matching release's validator is in use. Run the preflight with `--ocvalidate`. It must succeed without config/schema warnings.
-3. The preflight checks the hashes, paths, PE x86-64/Mach-O architecture, ACPI checksums, kernel bounds and load ordering of dependencies, and map schema. It is read-only. `--require-ready` still exits 2 because required hardware checks are unresolved.
+3. The preflight checks the hashes, paths, PE x86-64/Mach-O architecture, ACPI checksums, kernel bounds and load ordering of dependencies, and map schema. Use the local candidate guide for the direct-DP and optional Intel Wi-Fi variants; the original EFI never needs editing by that tool. It is read-only. `--require-ready` still exits 2 because required hardware checks are unresolved.
 4. If a future upstream driver changes, review its release source, license and OS/API compatibility; compare the new archive files to their published digest where available. Review its added dependencies and load order, change only the intended pinned files and manifest, rerun the validation suite and record exact file provenance. Avoid unofficial builds.
 5. For an OpenCore update, schema and validator must match the exact bootloader version. Review the official reference and diff before changing keys; no broad regeneration or changes to personal identifiers.
 
