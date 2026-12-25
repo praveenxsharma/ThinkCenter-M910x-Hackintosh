@@ -2,9 +2,10 @@
 import plistlib
 import os
 import sys
+from pathlib import Path
 
-CONFIG_PATH = "/mnt/d/m910x-hackintosh/EFI/OC/config.plist"
-EFI_ROOT = "/mnt/d/m910x-hackintosh/EFI/OC"
+EFI_ROOT = Path(__file__).resolve().parents[1] / "EFI" / "OC"
+CONFIG_PATH = EFI_ROOT / "config.plist"
 
 print("Verifying Task 4: config.plist integrity...")
 
@@ -87,4 +88,4 @@ for d in driver_paths:
             print(f"FAIL: Driver {d} is not a valid EFI binary (missing MZ header)")
             sys.exit(1)
 
-print("PASS: config.plist is completely valid and verified for M910x hardware.")
+print("PASS: baseline static property and file checks (not hardware validation).")

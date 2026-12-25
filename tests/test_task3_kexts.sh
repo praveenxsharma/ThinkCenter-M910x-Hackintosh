@@ -1,7 +1,8 @@
 #!/bin/bash
 set -e
 
-KEXT_DIR="/mnt/d/m910x-hackintosh/EFI/OC/Kexts"
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+KEXT_DIR="$ROOT/EFI/OC/Kexts"
 
 echo "Verifying Task 3: Kext Bundles..."
 

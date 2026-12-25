@@ -1,7 +1,8 @@
 #!/bin/bash
 set -e
 
-EFI_DIR="/mnt/d/m910x-hackintosh/EFI"
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+EFI_DIR="$ROOT/EFI"
 
 echo "Verifying Task 1: OpenCore Base Binaries..."
 

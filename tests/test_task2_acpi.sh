@@ -1,7 +1,8 @@
 #!/bin/bash
 set -e
 
-ACPI_DIR="/mnt/d/m910x-hackintosh/EFI/OC/ACPI"
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+ACPI_DIR="$ROOT/EFI/OC/ACPI"
 
 echo "Verifying Task 2: ACPI AML Tables..."
 
@@ -15,7 +16,7 @@ for f in "$ACPI_DIR/SSDT-PLUG.aml" "$ACPI_DIR/SSDT-EC-USBX.aml"; do
         echo "FAIL: $f does not have valid ACPI AML header (found '$header')"
         exit 1
     fi
-    echo "Verified $f (Header: $header, Size: $(stat -c%s "$f") bytes)"
+    echo "Verified $f (Header: $header, Size: $(wc -c < "$f") bytes)"
 done
 
 echo "PASS: All ACPI SSDT tables are valid."

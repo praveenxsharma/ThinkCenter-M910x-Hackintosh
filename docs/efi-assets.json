@@ -1,0 +1,136 @@
+{
+  "bundles": {
+    "AirportItlwm.kext": {
+      "identifier": "com.zxystd.AirportItlwm",
+      "source_reference": "https://github.com/OpenIntelWireless/itlwm/releases/tag/v2.3.0",
+      "verification": "both Info.plist and executable matched original named release archive",
+      "version": "2.3.0"
+    },
+    "AppleALC.kext": {
+      "identifier": "as.vit9696.AppleALC",
+      "source_reference": "https://github.com/acidanthera/AppleALC/releases/tag/1.9.6",
+      "verification": "both Info.plist and executable matched original named release archive",
+      "version": "1.9.6"
+    },
+    "BlueToolFixup.kext": {
+      "identifier": "as.acidanthera.BlueToolFixup",
+      "source_reference": "https://github.com/acidanthera/BrcmPatchRAM/releases/tag/2.7.2",
+      "verification": "both Info.plist and executable matched original named release archive",
+      "version": "2.7.2"
+    },
+    "IntelBTPatcher.kext": {
+      "identifier": "com.zxystd.IntelBTPatcher",
+      "source_reference": "https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases/tag/v2.4.0",
+      "verification": "both Info.plist and executable matched original named release archive",
+      "version": "2.4.0"
+    },
+    "IntelBluetoothFirmware.kext": {
+      "identifier": "com.zxystd.IntelBluetoothFirmware",
+      "source_reference": "https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases/tag/v2.4.0",
+      "verification": "both Info.plist and executable matched original named release archive",
+      "version": "2.4.0"
+    },
+    "IntelMausi.kext": {
+      "identifier": "as.acidanthera.mieze.IntelMausi",
+      "source_reference": "https://github.com/acidanthera/IntelMausi/releases/tag/1.0.8",
+      "verification": "both Info.plist and executable matched original named release archive",
+      "version": "1.0.8"
+    },
+    "Lilu.kext": {
+      "identifier": "as.vit9696.Lilu",
+      "source_reference": "https://github.com/acidanthera/Lilu/releases/tag/1.7.2",
+      "verification": "both Info.plist and executable matched original named release archive",
+      "version": "1.7.2"
+    },
+    "NVMeFix.kext": {
+      "identifier": "org.acidanthera.NVMeFix",
+      "source_reference": "https://github.com/acidanthera/NVMeFix/releases/tag/1.1.2",
+      "verification": "both Info.plist and executable matched original named release archive",
+      "version": "1.1.2"
+    },
+    "SMCProcessor.kext": {
+      "identifier": "as.vit9696.SMCProcessor",
+      "source_reference": "https://github.com/acidanthera/VirtualSMC/releases/tag/1.3.7",
+      "verification": "both Info.plist and executable matched original named release archive",
+      "version": "1.3.7"
+    },
+    "SMCSuperIO.kext": {
+      "identifier": "ru.joedm.SMCSuperIO",
+      "source_reference": "https://github.com/acidanthera/VirtualSMC/releases/tag/1.3.7",
+      "verification": "both Info.plist and executable matched original named release archive",
+      "version": "1.3.7"
+    },
+    "USBToolBox.kext": {
+      "identifier": "com.dhinakg.USBToolBox.kext",
+      "source_reference": "https://github.com/USBToolBox/kext/releases/tag/1.1.1",
+      "verification": "both Info.plist and executable matched original named release archive",
+      "version": "1.1.1"
+    },
+    "UTBMap.kext": {
+      "identifier": "com.USBToolBox.UTBMap",
+      "source_reference": "https://github.com/USBToolBox/tool/blob/master/base.py",
+      "verification": "locally edited port-map schema; physical mapping unverified",
+      "version": "1.0.0"
+    },
+    "VirtualSMC.kext": {
+      "identifier": "as.vit9696.VirtualSMC",
+      "source_reference": "https://github.com/acidanthera/VirtualSMC/releases/tag/1.3.7",
+      "verification": "both Info.plist and executable matched original named release archive",
+      "version": "1.3.7"
+    },
+    "WhateverGreen.kext": {
+      "identifier": "as.vit9696.WhateverGreen",
+      "source_reference": "https://github.com/acidanthera/WhateverGreen/releases/tag/1.7.1",
+      "verification": "both Info.plist and executable matched original named release archive",
+      "version": "1.7.1"
+    }
+  },
+  "files": {
+    "EFI/BOOT/BOOTx64.efi": "d0163dfbe5d2ea46aececd7d7349acfa5b75dfed2993e8489816f3dda71914c8",
+    "EFI/OC/ACPI/SSDT-EC-USBX.aml": "1cf941a6767fc95d2aa5c265e82fc0c94f05885a67ba6f9a34fe643b2f12dd2e",
+    "EFI/OC/ACPI/SSDT-PLUG.aml": "514aa0614ec36a532ddb2676d599607dedd3f6d49bd250ae1df450402377ba56",
+    "EFI/OC/Drivers/HfsPlus.efi": "a55b5fff36578864ba6792c4c6369c71f6f35b61dd5a853ddf8583cd36c31d8f",
+    "EFI/OC/Drivers/OpenRuntime.efi": "c67be56660047237360df5eb7f080a2b13129d68e829bee9ad0230e45d516be8",
+    "EFI/OC/Drivers/ResetNvramEntry.efi": "3c34cd3a6cdfbbaf9c548c59058e9537dbd527f8e9b82261153386e49329879d",
+    "EFI/OC/Kexts/AirportItlwm.kext/Contents/Info.plist": "9d36abd7b369d2660ec98976697afda5e9a95c0e941d3b87b465d54ba1972bb5",
+    "EFI/OC/Kexts/AirportItlwm.kext/Contents/MacOS/AirportItlwm": "6b5b774769f515bd5e951cec65d10f276f9c6621d5b199b0ba8d71d2b63fea30",
+    "EFI/OC/Kexts/AppleALC.kext/Contents/Info.plist": "7455127cdf596c52c2d8998d83157a82e96c0ff60e46b965922897459c00b53f",
+    "EFI/OC/Kexts/AppleALC.kext/Contents/MacOS/AppleALC": "63c9747ed1501f98ea2f34cfeb7927eaa32870954138456cd3caabd0bc86932a",
+    "EFI/OC/Kexts/BlueToolFixup.kext/Contents/Info.plist": "a0fcdb909add9c5201f1b188f0a8a70ded80a29f29b9b8a74960cc2aff8ed85a",
+    "EFI/OC/Kexts/BlueToolFixup.kext/Contents/MacOS/BlueToolFixup": "f3244382a43866138ff449b14f1e54fb069ad3e4b14cbc753858650efdbbce52",
+    "EFI/OC/Kexts/IntelBTPatcher.kext/Contents/Info.plist": "c452e60a4655b8189719d7cd96b0e49499cb9144e568c4990041dfd23acbe4d5",
+    "EFI/OC/Kexts/IntelBTPatcher.kext/Contents/MacOS/IntelBTPatcher": "a0f75047d3f33dcd6143bb3200a5a4ef99f163bb3435dd04757bd68547259322",
+    "EFI/OC/Kexts/IntelBluetoothFirmware.kext/Contents/Info.plist": "11ab8f27d377b4d5d1546fa3dbb4b01b6847576fd0156f98a758b85242d5c928",
+    "EFI/OC/Kexts/IntelBluetoothFirmware.kext/Contents/MacOS/IntelBluetoothFirmware": "e2b5ae657b93c5d746acaa40652f6af96a305a892111f1dd0c8ea6a717a6c109",
+    "EFI/OC/Kexts/IntelMausi.kext/Contents/Info.plist": "2b4e03be83f14a2d49cde3469e5b4ff3011fe8e9f3db6bf22e5007c637929a24",
+    "EFI/OC/Kexts/IntelMausi.kext/Contents/MacOS/IntelMausi": "dc49b4f6281347044503bd59acd195ead8f0949c84fc4e5add700b5bf1b76200",
+    "EFI/OC/Kexts/Lilu.kext/Contents/Info.plist": "b7798755a2dda3006783341efa5837444ceda21c7a743651276e1accbb8d4dd3",
+    "EFI/OC/Kexts/Lilu.kext/Contents/MacOS/Lilu": "ff98508b40a1eb5fb477029db8886412520f8e39965279ea331c99e3d2e3b274",
+    "EFI/OC/Kexts/NVMeFix.kext/Contents/Info.plist": "5c01a905e5c20b4ae43ce5a5aa452517a115d985022d57f011088f1bb6db7a83",
+    "EFI/OC/Kexts/NVMeFix.kext/Contents/MacOS/NVMeFix": "1ef89859c5e1a2251b0afa7dc40b4d1931e89e7b7caf78226d3228da8215bfb8",
+    "EFI/OC/Kexts/SMCProcessor.kext/Contents/Info.plist": "f9ee30bebee59d2ee0e4cdfc876e7f92adabbeb837c84ea2dbc929ae4a73a5a8",
+    "EFI/OC/Kexts/SMCProcessor.kext/Contents/MacOS/SMCProcessor": "58ea09935d5598e25ad00f965b87c470a47c7eca641c22470c537df6712dda31",
+    "EFI/OC/Kexts/SMCSuperIO.kext/Contents/Info.plist": "c0d02c40a757b1dd9b5c71bc1fc37ba649b2b899bf0b2ec01e7680f50d7bb991",
+    "EFI/OC/Kexts/SMCSuperIO.kext/Contents/MacOS/SMCSuperIO": "c1a4312a196a79abe35bb6de6532e21fa3a90b8c23e443c08113577104de8f27",
+    "EFI/OC/Kexts/USBToolBox.kext/Contents/Info.plist": "b294a7d9abd45ba5ceb0895f296d4ff7b092635b824dbafa66866d686b13c8e1",
+    "EFI/OC/Kexts/USBToolBox.kext/Contents/MacOS/USBToolBox": "8336f25b03de2dc1d6ca6550483f845b346c83db8e5bb0a400dce92fbcfbc18b",
+    "EFI/OC/Kexts/UTBMap.kext/Contents/Info.plist": "0dcc31e5044a1dde15055e121e40a9a33ffc1ce9e0ad40a6416a13958ef192bb",
+    "EFI/OC/Kexts/VirtualSMC.kext/Contents/Info.plist": "c197bd0ac6ddf2d114d803ee9289c5cade2eb639d09657a062206c310b4a057e",
+    "EFI/OC/Kexts/VirtualSMC.kext/Contents/MacOS/VirtualSMC": "865f736ae87654ee31617692167c004bb3e282bf1d7b20d8e4ca353c6599068a",
+    "EFI/OC/Kexts/WhateverGreen.kext/Contents/Info.plist": "6e973a3dc47f4b707828cb8f790f3a4cc4e32d9b01accfcb6c2433f8e6cffb45",
+    "EFI/OC/Kexts/WhateverGreen.kext/Contents/MacOS/WhateverGreen": "17944705056d6d929661da2b60dd859e753228aad3ea96a3e8d0d803bc30bd45",
+    "EFI/OC/OpenCore.efi": "9ef21f9d846a992c030fa5858736a6d9efa70a3b4ad88b8d747338bb457b14d4"
+  },
+  "monterey_airport_archive": "AirportItlwm_v2.3.0_stable_Monterey.kext.zip",
+  "open_core_version": "1.0.8",
+  "upstream_efi_exact_matches": [
+    "EFI/BOOT/BOOTx64.efi",
+    "EFI/OC/OpenCore.efi",
+    "EFI/OC/Drivers/OpenRuntime.efi",
+    "EFI/OC/Drivers/ResetNvramEntry.efi"
+  ],
+  "upstream_release": "https://github.com/acidanthera/OpenCorePkg/releases/tag/1.0.8",
+  "upstream_release_sha256": "2011e8b7216ecb2645d97ea710df965947edd406846e92050b9bc4190be6d27b",
+  "upstream_validator_sha256": "3411f3b7e645f94c7ba602687d42ce6bf4e5ee560f50c3f2ca134e26dfe394ab",
+  "verification_scope": "The OpenCore release archive SHA-256 matched GitHub release metadata. All 13 bundled executable kexts matched the named original release archive files byte-for-byte, including their Info.plist. The local codeless UTBMap was amended. Existing HfsPlus.efi and AML tables are inventoried but their upstream provenance has not been verified. These hashes are integrity records, not a signature or hardware test."
+}
