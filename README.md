@@ -1,103 +1,53 @@
-<p align="center">
-  <img src="docs/banner.svg" alt="ThinkCentre M910x Tiny macOS Monterey OpenCore Banner" width="100%">
-</p>
+# ThinkCentre M910x Tiny · macOS Sequoia compatibility candidate
 
-# Lenovo ThinkCentre M910x Tiny — OpenCore macOS Monterey (12.7.x)
+> **Research / preflight only — not boot-ready.** Target: macOS 15.8.5 (Darwin 24). The existing Monterey EFI is preserved in [main](https://github.com/praveenxsharma/ThinkCenter-M910x-Hackintosh/tree/main). Do not install this candidate over the working EFI or treat a passing static validator as proof of hardware compatibility.
 
-Complete, production-tested OpenCore EFI and deployment files for running **macOS 12 Monterey** natively on the **Lenovo ThinkCentre M910x Tiny** (with Intel Core i5-6500T, HD 530, ALC294, Intel I219-LM, and Intel AC 8265).
+## Exact machine
 
----
+Lenovo ThinkCentre M910x Tiny · Core i5-6500T (Skylake, 4C/4T) · HD 530 graphics · 8GB DDR4 · Intel I219-LM GbE · Intel AC 8265 Wi-Fi/Bluetooth · Realtek ALC294 · 512GB SSD. These are the owner's documented specs, not an independently recorded hardware probe.
 
-## 💻 Hardware Specifications
+| Area | Sequoia candidate status |
+|---|---|
+| OpenCore 1.0.8 | Exact upstream binaries; official configuration validator passes |
+| USB | Corrected existing 11-port map schema; real port discovery and sleep/wake unverified |
+| Ethernet | Existing genuine IntelMausi retained; target OS connectivity not hardware-tested |
+| Wi-Fi | Monterey-only AirportItlwm excluded on Darwin 24; Ethernet fallback |
+| Bluetooth | Pre-Sequoia Intel Bluetooth stack excluded on Darwin 24; wired fallback |
+| Platform identity | Existing iMac17,1 profile remains unsupported by macOS 15 |
+| HD 530 Metal acceleration | Native Skylake stack unavailable after Monterey; unresolved |
+| Hardware/runtime | No real boot, stability, acceleration, codec or performance checks yet |
 
-| Component | Hardware Details | Status |
-| :--- | :--- | :---: |
-| **System** | Lenovo ThinkCentre M910x Tiny (USFF) | ✅ Fully Working |
-| **CPU** | Intel Core i5-6500T (4C/4T @ 2.50GHz - 3.10GHz, Skylake Desktop 35W) | ✅ Native Power Management (`SSDT-PLUG`) |
-| **iGPU** | Intel HD Graphics 530 (`[8086:1912]`, rev 06) | ✅ 1536 MB VRAM with Metal / QE-CI |
-| **Video Out** | Dual DisplayPort (DisplayPort to HDMI adapter supported) | ✅ 4K 60Hz Smooth Playback |
-| **Audio** | Realtek ALC294 (`[10ec:0294]`) | ✅ Working (Layout ID `12`) |
-| **Ethernet** | Intel I219-LM PCI Express Gigabit Ethernet (`[8086:15b7]`) | ✅ Full 1Gbps (`IntelMausi.kext`) |
-| **Wi-Fi** | Intel Dual Band Wireless-AC 8265 (`[8086:24fd]`) | ✅ Native Apple Menu (`AirportItlwm.kext`) |
-| **Bluetooth** | Intel Wireless Bluetooth Interface (`[8087:0a2b]`) | ✅ Working (`IntelBluetoothFirmware` + `BlueToolFixup`) |
-| **Storage** | 512GB SATA / NVMe SSD | ✅ Full APFS TRIM Support |
-| **RAM** | 8GB DDR4 2400MT/s (SO-DIMM) | ✅ Stable |
-| **Boot Mode** | Pure UEFI Only (CSM Disabled, Secure Boot Disabled) | ✅ Standalone SSD Boot |
+## What changed
 
----
+- Corrected four issues detected by the official OpenCore 1.0.8 validator.
+- Restricted incompatible Wi-Fi and earlier Bluetooth drivers without changing the machine identity or boot-security settings.
+- Fixed the USBToolBox map's bundle dependency and merge-property shape; all original port indices and types were kept.
+- Byte-verified the existing 13 executable kexts against named upstream releases, and recorded the complete EFI asset inventory.
+- Added portable static checks and an explicitly blocked readiness gate.
 
-## 📂 EFI Architecture
+See [compatibility research](docs/SEQUOIA_COMPATIBILITY.md), [maintenance and acceptance](MAINTENANCE.md), and [asset provenance](docs/efi-assets.json).
 
-```text
-EFI/
-├── BOOT/
-│   └── BOOTx64.efi
-└── OC/
-    ├── ACPI/
-    │   ├── SSDT-EC-USBX.aml      # Embedded controller & USB power injection
-    │   └── SSDT-PLUG.aml         # Native Skylake CPU power management (PluginType=1)
-    ├── Drivers/
-    │   ├── HfsPlus.efi           # Fast Apple HFS+ filesystem driver
-    │   ├── OpenRuntime.efi       # OpenCore runtime memory management
-    │   └── ResetNvramEntry.efi   # NVRAM reset utility in boot picker
-    ├── Kexts/
-    │   ├── Lilu.kext             # Fundamental patcher engine (loads 1st)
-    │   ├── VirtualSMC.kext       # Apple SMC emulator
-    │   ├── SMCProcessor.kext     # CPU temperature & frequency monitoring
-    │   ├── SMCSuperIO.kext       # Fan & motherboard sensor monitoring
-    │   ├── WhateverGreen.kext    # Graphics driver & DP-to-HDMI framebuffer patches
-    │   ├── AppleALC.kext         # Audio patch engine (ALC294 layout 12)
-    │   ├── IntelMausi.kext       # Native Intel I219-LM Gigabit Ethernet driver
-    │   ├── NVMeFix.kext          # APST power management for NVMe drives
-    │   ├── AirportItlwm.kext     # Native Wi-Fi for Intel Wireless-AC 8265 (Monterey)
-    │   ├── IntelBluetoothFirmware.kext # Firmware uploader for Intel Bluetooth
-    │   ├── IntelBTPatcher.kext   # Bluetooth subsystem patcher
-    │   ├── BlueToolFixup.kext    # Bluetooth stack fix for macOS Monterey+
-    │   ├── USBToolBox.kext       # USB controller abstraction
-    │   └── UTBMap.kext           # Custom USB port map for M910x Tiny chassis
-    ├── OpenCore.efi              # OpenCore 1.0.8 Release bootloader
-    └── config.plist              # Validated master OpenCore configuration
+## Validate offline
+
+Python 3.9+ and Bash. These checks do not download, install, or boot an operating system.
+
+```sh
+bash tests/test_task1_binaries.sh
+bash tests/test_task2_acpi.sh
+bash tests/test_task3_kexts.sh
+python3 tests/validate_config.py
+python3 -m unittest discover -s tests -p 'test_sequoia*.py'
+python3 tests/sequoia_preflight.py
 ```
 
----
+For the official schema check, use the checksum-verified 1.0.8 validator from the [OpenCore release](https://github.com/acidanthera/OpenCorePkg/releases/tag/1.0.8):
 
-## ⚡ Key Configuration Highlights & Quirks Solved
+```sh
+python3 tests/sequoia_preflight.py --ocvalidate /path/to/official/ocvalidate
+```
 
-1. **Display & Graphics (HD 530)**:
-   - **No Analog VGA**: Apple removed analog VGA acceleration. You must use a **DisplayPort to HDMI** adapter or direct **DisplayPort**.
-   - **DP-to-HDMI Patching**: Connectors are set to HDMI (`<00 08 00 00>`) with `enable-hdmi20 = <01 00 00 00>` and `igfxonln=1` in `boot-args` to prevent the monitor from going to sleep when switching from text to graphical mode.
-2. **Audio (Realtek ALC294)**:
-   - `alcid=12` (Layout 12) is specifically required for ThinkCentre Tiny boards to power the front 3.5mm headphone/headset combo jack and internal speaker. Layout 11 results in muted/dead headphone jacks.
-3. **Ethernet (Intel I219-LM)**:
-   - Must be set to `Onboard Ethernet Controller = Enabled` in BIOS (if disabled, the physical chip has zero power and dark LEDs).
-   - `DisableIoMapper = True` in `Kernel -> Quirks` (with BIOS `VT-d = Disabled`).
-4. **Bootloader Settings**:
-   - `ReleaseUsbOwnership = True` handles Lenovo's OEM xHCI controller handoff.
-   - `AppleCpuPmCfgLock = True` and `AppleXcpmCfgLock = True` safeguard against OEM MSR 0xE2 power locks.
+Appending `--require-ready` intentionally exits **2** while unresolved compatibility blockers remain. A zero status without that flag means only static checks passed, not that the installer or OS can boot.
 
----
+## Credits
 
-## 🛠️ Step-by-Step Installation
-
-For the complete BIOS setup checklist and installation commands, read the [Detailed Installation Guide](docs/BIOS_SETTINGS_AND_INSTALL.md).
-
-### Quick Summary:
-1. Configure BIOS (**F1**):
-   - `Devices -> ATA Drive Setup -> Configure SATA as = AHCI`
-   - `Devices -> Video Setup -> Select Active Video = IGD`, `DVMT = 64MB`
-   - `Devices -> Network Setup -> Onboard Ethernet Controller = Enabled`
-   - `Advanced -> CPU Setup -> VT-d = Disabled`
-   - `Security -> Secure Boot = Disabled`
-   - `Startup -> CSM = Disabled`, `Boot Mode = UEFI Only`
-2. Create a FAT32 USB drive with this repository's `EFI` folder on the root.
-3. Download macOS Monterey Recovery files using `python3 tools/macrecovery.py -b Mac-FFE5EF870D7BA81A -m 00000000000000000 download` and place them into `com.apple.recovery.boot/` on the USB drive.
-4. Boot USB via **F12**, erase target SSD as `APFS / GUID Partition Map` in Disk Utility, and install macOS Monterey.
-5. Copy `EFI/` to your SSD's EFI partition (`disk0s1`) to boot permanently without the USB drive.
-
----
-
-## 📄 License & Credits
-- [Acidanthera](https://github.com/acidanthera) for OpenCorePkg, Lilu, VirtualSMC, WhateverGreen, AppleALC, and IntelMausi.
-- [OpenIntelWireless](https://github.com/OpenIntelWireless) for itlwm and IntelBluetoothFirmware.
-- [USBToolBox](https://github.com/USBToolBox) for custom USB port mapping.
-- [Dortania](https://github.com/dortania) for the comprehensive OpenCore guides.
+Existing project contributors, [Acidanthera](https://github.com/acidanthera) (OpenCore, Lilu, VirtualSMC, WhateverGreen, AppleALC, IntelMausi, NVMeFix), [OpenIntelWireless](https://github.com/OpenIntelWireless), [USBToolBox](https://github.com/USBToolBox), and [Dortania](https://dortania.github.io/). No new vendor binaries, Apple system files or third-party premade EFI downloads were added. Their original license terms apply.
